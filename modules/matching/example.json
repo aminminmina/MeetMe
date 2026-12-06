@@ -1,0 +1,8 @@
+{
+  "participant_count": 3,
+  "variants": [
+    {"id": 1, "name": "Кафе", "description": "Кофейня в центре города", "votes": [true, true, true]},
+    {"id": 2, "name": "Кинотеатр", "description": "Просмотр фильма", "votes": [true, false, true]},
+    {"id": 3, "name": "Парк", "description": "Прогулка на свежем воздухе", "votes": [false, true, true]}
+  ]
+}
