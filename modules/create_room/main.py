@@ -1,40 +1,41 @@
 import random
 import string
-import sys
 
 # Симуляция базы данных
 rooms_db = {}
 
-def generate_unique_code(length=6):
+def generate_unique_code(length=6, store=None):
     """Генерирует уникальный код комнаты, проверяя его наличие в БД."""
+    store = rooms_db if store is None else store
     while True:
         code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=length))
-        if code not in rooms_db:
+        if code not in store:
             return code
 
-def create_room(organizer_name):
+def create_room(organizer_name, store=None):
     """
     Основная логика модуля создания комнаты.
     Возвращает словарь с данными комнаты или выбрасывает исключение.
     """
-    if not organizer_name or not organizer_name.strip():
+    if not isinstance(organizer_name, str) or not organizer_name.strip():
         raise ValueError("Имя организатора не может быть пустым.")
 
     # Симуляция сбоя сервера (как в вашей UML диаграмме alt)
     if organizer_name.lower() == "error":
         raise ConnectionError("Не удалось создать комнату. Попробуйте позже.")
 
-    # Генерируем код
-    room_code = generate_unique_code()
+    store = rooms_db if store is None else store
+    room_code = generate_unique_code(store=store)
     
     # Создаем запись (симуляция БД)
     room_data = {
         "room_code": room_code,
         "organizer": organizer_name.strip(),
         "status": "active",
+        "invite_link": f"https://meetme.app/room/{room_code}",
         "participants": [organizer_name.strip()]
     }
-    rooms_db[room_code] = room_data
+    store[room_code] = room_data
     
     return room_data
 
