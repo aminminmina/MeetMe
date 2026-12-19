@@ -1,11 +1,11 @@
 """Единая точка входа учебного прототипа MeetMe (Python 3.12)."""
 import argparse
 import json
-from modules.create_room.main import create_room
+from modules.create_room.main import create_room, join_room
 from modules.preference_settings.preferences import PreferenceService, AVAILABLE_CATEGORIES
 from modules.matching.matching import find_match
 
-TITLE = "MeetMe: главное меню"
+TITLE = "MeetMe: комнаты и участники"
 
 
 class MeetMeApp:
@@ -34,10 +34,13 @@ class MeetMeApp:
 
     # UC-01 / UC-02: подключение Арины
     def create(self, name):
-        raise ValueError("Модуль комнаты пока не подключён.")
+        return create_room(name, self.rooms)
 
     def join(self, room_code, name):
-        raise ValueError("Модуль комнаты пока не подключён.")
+        room = self.active_room(room_code)
+        if room["room_code"] in self.catalogs:
+            raise ValueError("Состав уже зафиксирован после подбора.")
+        return join_room(room_code, name, self.rooms)
 
     # Согласованный интерфейс: идентификатор комнаты — шестизначная строка.
     # Участник — непустое уникальное имя в рамках комнаты.

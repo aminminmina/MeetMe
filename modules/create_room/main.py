@@ -39,6 +39,24 @@ def create_room(organizer_name, store=None):
     
     return room_data
 
+def join_room(room_code, name, store=None):
+    """UC-02: добавить участника в активную комнату."""
+    store = rooms_db if store is None else store
+    if not isinstance(room_code, str) or room_code.upper() not in store:
+        raise ValueError("Комната не найдена.")
+    room = store[room_code.upper()]
+    if room["status"] != "active":
+        raise ValueError("Комната завершена.")
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Имя участника не может быть пустым.")
+    if name.strip().casefold() in {n.casefold() for n in room["participants"]}:
+        raise ValueError("Имя уже используется.")
+    if len(room["participants"]) >= 6:
+        raise ValueError("Комната заполнена (6 участников).")
+    room["participants"].append(name.strip())
+    return room
+
+
 def run_cli():
     """Интерфейс для ручного тестирования модуля."""
     print("=== Система MeetMe: Создание комнаты ===")
