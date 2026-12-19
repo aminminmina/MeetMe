@@ -13,3 +13,7 @@
 - [Модули](modules/README.md)
 - [Тестирование](tests/README.md)
 - [Правила работы](CONTRIBUTING.md)
+
+## Быстрый запуск
+
+Python 3.12: `python -m projects.src.app --demo`. Без внешних зависимостей. Для ручного режима — `python -m projects.src.app`. Прототип бизнес-логики CLI; полноценный веб-интерфейс остаётся целью проекта.

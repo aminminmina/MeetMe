@@ -162,9 +162,45 @@ def shell():
             print(json.dumps({"error": str(exc)}, ensure_ascii=False))
 
 
+def demo(use_roulette=False):
+    """Воспроизводимый сценарий через все реальные модули."""
+    app = MeetMeApp()
+    room = app.create("Организатор")
+    code = room["room_code"]
+    print("Создана комната:", code)
+    app.join(code, "Участник")
+    for user, budget in [("Организатор", 1200), ("Участник", 500)]:
+        app.set_preferences(code, user, "Учебная точка", 55.834, 37.555,
+                            budget, ["агропарк", "агровыставка"])
+    rec = app.recommend(code)
+    print("Минимальный бюджет:", rec["effective_budget"])
+    print("Каталог:", [v["name"] for v in rec["recommendations"]])
+    if not rec["recommendations"]:
+        raise RuntimeError("Демонстрационный каталог пуст.")
+    for item in rec["recommendations"]:
+        app.vote(code, "Организатор", item["id"], True)
+        app.vote(code, "Участник", item["id"], not use_roulette)
+    result = app.result(code)
+    if use_roulette:
+        if result["status"] != "no_match":
+            raise RuntimeError("Ожидалось отсутствие совпадения.")
+        result = app.roulette(code)
+    expected = "roulette" if use_roulette else "match_found"
+    if result["status"] != expected or app.room(code)["status"] != "completed":
+        raise RuntimeError("Сквозной сценарий завершился неверно.")
+    print("Итог:", result["selected"]["name"])
+    print("Статус:", result["status"], "/", app.room(code)["status"])
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=TITLE)
-    parser.parse_args()
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--demo", action="store_true", help="Сквозной сценарий совпадения")
+    modes.add_argument("--demo-roulette", action="store_true", help="Сценарий рулетки")
+    args = parser.parse_args()
+    if args.demo or args.demo_roulette:
+        return demo(args.demo_roulette)
     return shell()
 
 
