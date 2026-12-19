@@ -7,8 +7,8 @@ from pathlib import Path
 
 def find_match(participant_count: int, variants: list) -> dict:
     """Проверить оценки и вернуть результат общего выбора."""
-    if type(participant_count) is not int or participant_count < 2:
-        raise ValueError("Необходимо не менее двух участников.")
+    if type(participant_count) is not int or not 2 <= participant_count <= 6:
+        raise ValueError("Допустимо от двух до шести участников.")
     if not isinstance(variants, list) or not variants:
         raise ValueError("Список вариантов должен быть непустым.")
 
