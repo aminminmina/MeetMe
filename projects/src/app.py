@@ -3,7 +3,7 @@ import argparse
 import json
 from modules.create_room.main import create_room
 from modules.preference_settings.preferences import PreferenceService, AVAILABLE_CATEGORIES
-from modules.matching.matching import find_match
+from modules.matching.matching import find_match, choose_roulette
 
 TITLE = "MeetMe: главное меню"
 
@@ -62,11 +62,35 @@ class MeetMeApp:
     # Отсутствие единогласия не завершает комнату до запуска рулетки.
 
     # UC-05 / UC-06: подключение Юлии
+    def _matching_data(self, room_code):
+        room = self.active_room(room_code)
+        code = room["room_code"]
+        catalog = self.catalogs.get(code, {}).get("recommendations", [])
+        if not catalog:
+            raise ValueError("Сначала сформируйте непустой каталог.")
+        scores = self.votes.get(code, {})
+        variants = []
+        for item in catalog:
+            votes = scores.get(item["id"], {})
+            if any(user not in votes for user in room["participants"]):
+                raise ValueError("Ожидание оценок всех участников.")
+            variants.append({"id": item["id"], "name": item["name"],
+                             "description": f"{item['category']}; {item['avg_check']} руб.",
+                             "votes": [votes[user] for user in room["participants"]]})
+        return room, variants
+
     def result(self, room_code):
-        raise ValueError("Модуль совпадения пока не подключён.")
+        room, variants = self._matching_data(room_code)
+        result = find_match(len(room["participants"]), variants)
+        if result["room_status"] == "completed":
+            room.update(status="completed", result=result)
+        return result
 
     def roulette(self, room_code):
-        raise ValueError("Модуль рулетки пока не подключён.")
+        room, variants = self._matching_data(room_code)
+        result = choose_roulette(len(room["participants"]), variants)
+        room.update(status="completed", result=result)
+        return result
 
     # Все публичные методы возвращают словарь или возбуждают ValueError.
     # Доступность каталога и состояние проверяются до изменения данных.

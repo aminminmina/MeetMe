@@ -1,6 +1,7 @@
 """MeetMe: определение общего совпадения (UC-05)."""
 
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -50,6 +51,18 @@ def find_match(participant_count: int, variants: list) -> dict:
         "room_status": None,
         "message": "Общее совпадение не найдено. Воспользуйтесь рулеткой?",
     }
+
+
+def choose_roulette(participant_count, variants, rng=None):
+    """UC-06: случайный выбор из лидеров по числу одобрений при отсутствии совпадения."""
+    check = find_match(participant_count, variants)
+    if check["status"] != "no_match":
+        raise ValueError("Рулетка недоступна: есть общее совпадение.")
+    highest = max(sum(v["votes"]) for v in variants)
+    leaders = [v for v in variants if sum(v["votes"]) == highest]
+    chosen = (rng or random).choice(leaders)
+    return {"status": "roulette", "selected": {k: chosen[k] for k in ("id", "name", "description")},
+            "room_status": "completed", "message": "Выбор рулеткой завершён."}
 
 
 def main() -> int:
