@@ -5,7 +5,7 @@ from modules.create_room.main import create_room, join_room
 from modules.preference_settings.preferences import PreferenceService, AVAILABLE_CATEGORIES
 from modules.matching.matching import find_match
 
-TITLE = "MeetMe: комнаты и участники"
+TITLE = "MeetMe: комнаты и выбор агродосуга"
 
 
 class MeetMeApp:
@@ -50,13 +50,36 @@ class MeetMeApp:
 
     # UC-03 / UC-04: подключение Амины
     def set_preferences(self, room_code, user, address, lat, lon, budget, categories):
-        raise ValueError("Модуль предпочтений пока не подключён.")
+        room = self.member(room_code, user)
+        code = room["room_code"]
+        if self.votes.get(code):
+            raise ValueError("Оценивание уже началось; изменить предпочтения нельзя.")
+        result = self.preferences.validate_and_save(code, user, address, lat, lon, budget, categories)
+        self.catalogs.pop(code, None)
+        return result
 
     def recommend(self, room_code):
-        raise ValueError("Модуль предпочтений пока не подключён.")
+        room = self.active_room(room_code)
+        code = room["room_code"]
+        if len(room["participants"]) < 2:
+            raise ValueError("Нужно минимум два участника.")
+        if code in self.catalogs:
+            return self.catalogs[code]
+        result = self.preferences.build_recommendations(code, len(room["participants"]))
+        if result["status"] == "ready" and result["recommendations"]:
+            self.catalogs[code] = result
+        return result
 
     def vote(self, room_code, user, variant_id, liked):
-        raise ValueError("Модуль оценок пока не подключён.")
+        room = self.member(room_code, user)
+        code = room["room_code"]
+        catalog = self.catalogs.get(code, {}).get("recommendations", [])
+        if type(variant_id) is not int or variant_id not in {v["id"] for v in catalog}:
+            raise ValueError("Вариант не найден в каталоге комнаты.")
+        if type(liked) is not bool:
+            raise ValueError("Оценка должна быть true или false.")
+        self.votes.setdefault(code, {}).setdefault(variant_id, {})[user] = liked
+        return {"status": "saved", "variant_id": variant_id, "user": user, "liked": liked}
 
     # Согласованный интерфейс: каталог — список словарей с полем id.
     # Оценка — bool, ключ пользователя — имя из списка participants.
