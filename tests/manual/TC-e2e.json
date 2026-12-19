@@ -1,0 +1,61 @@
+[
+  {
+    "id": "TC-E01",
+    "title": "Сквозной выбор места",
+    "req": "ФТ-01–09 / UC-01–05",
+    "method": "интеграционный",
+    "author": "Команда",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "vote",
+        "user": "Участник",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "result"
+      }
+    ],
+    "expected": "Создание, подключение, бюджет 500, каталог id 4, оценки, match_found и completed; итог в комнате."
+  }
+]

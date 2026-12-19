@@ -1,0 +1,344 @@
+[
+  {
+    "id": "TC-M01",
+    "title": "Единогласие",
+    "req": "ФТ-09 / UC-05",
+    "method": "позитивный",
+    "author": "Шабозова А.М.",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "vote",
+        "user": "Участник",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "result"
+      }
+    ],
+    "expected": "match_found, выбран id 4, комната completed."
+  },
+  {
+    "id": "TC-M02",
+    "title": "Не все оценки",
+    "req": "ФТ-09 / UC-05 alt",
+    "method": "негативный",
+    "author": "Шабозова А.М.",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "result"
+      }
+    ],
+    "expected": "Ошибка ожидания всех оценок; active."
+  },
+  {
+    "id": "TC-M03",
+    "title": "Нет совпадения",
+    "req": "ФТ-09 / UC-05 alt",
+    "method": "альтернативный",
+    "author": "Шабозова А.М.",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "vote",
+        "user": "Участник",
+        "liked": false,
+        "variant_id": 4
+      },
+      {
+        "action": "result"
+      }
+    ],
+    "expected": "no_match, selected null; active."
+  },
+  {
+    "id": "TC-M04",
+    "title": "Рулетка",
+    "req": "ФТ-10 / UC-06",
+    "method": "позитивный",
+    "author": "Шабозова А.М.",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "vote",
+        "user": "Участник",
+        "liked": false,
+        "variant_id": 4
+      },
+      {
+        "action": "result"
+      },
+      {
+        "action": "roulette"
+      }
+    ],
+    "expected": "Сначала no_match, затем roulette; id 4, completed."
+  },
+  {
+    "id": "TC-M05",
+    "title": "Рулетка при совпадении",
+    "req": "ФТ-10 / UC-06 alt",
+    "method": "негативный",
+    "author": "Шабозова А.М.",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "vote",
+        "user": "Участник",
+        "liked": true,
+        "variant_id": 4
+      },
+      {
+        "action": "roulette"
+      }
+    ],
+    "expected": "Отказ: есть совпадение; active."
+  },
+  {
+    "id": "TC-M06",
+    "title": "Недопустимая оценка",
+    "req": "ФТ-08 / UC-04 alt",
+    "method": "негативный",
+    "author": "Шабозова А.М.",
+    "precondition": "Новый экземпляр приложения; состояние пустое. Выполнять шаги по порядку.",
+    "steps": [
+      {
+        "action": "create",
+        "name": "Организатор"
+      },
+      {
+        "action": "join",
+        "name": "Участник"
+      },
+      {
+        "action": "set_preferences",
+        "user": "Организатор",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 800,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "set_preferences",
+        "user": "Участник",
+        "address": "Учебная точка",
+        "lat": 55.834,
+        "lon": 37.555,
+        "budget": 500,
+        "categories": [
+          "агропарк"
+        ]
+      },
+      {
+        "action": "recommend"
+      },
+      {
+        "action": "vote",
+        "user": "Организатор",
+        "liked": "yes",
+        "variant_id": 4
+      }
+    ],
+    "expected": "Ошибка bool; active."
+  }
+]
