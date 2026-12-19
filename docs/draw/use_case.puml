@@ -28,7 +28,6 @@ Participant -- UC05
 Participant -- UC06
 
 ' Специальные связи (пунктирные стрелки)
-UC01 ..> UC03 : <<include>>
-UC06 ..> UC05 : <<extend>>
+UC06 ..> UC05 : <<extend>>\n[нет общего совпадения]
 
 @enduml
