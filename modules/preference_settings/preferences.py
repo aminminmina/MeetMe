@@ -10,7 +10,7 @@ AVAILABLE_CATEGORIES = {
     "сельский туризм",
 }
 
-# Тестовый справочник агролокаций (координаты, средний чек, категория)
+# Учебный справочник агролокаций (условные данные, не актуальные предложения) (координаты, средний чек, категория)
 AGRO_VENUES = [
     {
         "id": 1,
@@ -80,23 +80,28 @@ class PreferenceService:
         Проверяет и сохраняет параметры участника комнаты (FR 5.1.3 - FR 5.1.5).
         Обрабатывает альтернативные потоки A1, A2, A3 из UC-03.
         """
+        if any(not isinstance(x, str) or not x.strip() for x in (room_id, user_id)):
+            raise PreferenceValidationError("Нужны идентификаторы комнаты и участника.")
         # A1: Проверка корректности адреса и координат точки старта
-        if not address or not address.strip():
+        if not isinstance(address, str) or not address.strip():
             raise PreferenceValidationError(
                 "Адрес не найден. Уточните адрес или используйте геолокацию."
             )
-        if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
+        if (any(type(x) not in (int, float) or not math.isfinite(x) for x in (lat, lon))
+                or not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0)):
             raise PreferenceValidationError(
                 "Некорректные географические координаты точки старта."
             )
 
         # A2: Проверка бюджета (должен быть положительным числом)
-        if budget is None or budget <= 0:
+        if type(budget) not in (int, float) or not math.isfinite(budget) or budget <= 0:
             raise PreferenceValidationError(
                 "Укажите корректный бюджет (положительное число)."
             )
 
         # A3: Проверка выбора хотя бы одной категории агродосуга
+        if not isinstance(categories, list) or any(not isinstance(c, str) for c in categories):
+            raise PreferenceValidationError("Категории должны быть списком строк.")
         cleaned_categories = {c.strip().lower() for c in categories if c and c.strip()}
         if not cleaned_categories:
             raise PreferenceValidationError(
@@ -135,6 +140,10 @@ class PreferenceService:
         Определяет географически удобную зону и формирует список агролокаций (FR 5.1.6 - FR 5.1.7).
         Обрабатывает альтернативный поток A4 из UC-03 (ожидание остальных участников).
         """
+        if type(total_participants) is not int or not 1 <= total_participants <= 6:
+            raise PreferenceValidationError("Допустимо от 1 до 6 участников для расчёта.")
+        if type(max_radius_km) not in (int, float) or not math.isfinite(max_radius_km) or max_radius_km <= 0:
+            raise PreferenceValidationError("Радиус должен быть положительным числом.")
         room_data = self.rooms_preferences.get(room_id, {})
 
         # A4: Проверяем, все ли участники комнаты заполнили предпочтения
@@ -202,6 +211,8 @@ if __name__ == "__main__":
         room = input("Введите ID комнаты (например, ROOM-01): ").strip() or "ROOM-01"
         user = input("Введите ID пользователя (например, amina): ").strip() or "amina"
         addr = input("Введите адрес старта (например, Лиственничная аллея, 2): ")
+        lat = float(input("Широта (например, 55.834): "))
+        lon = float(input("Долгота (например, 37.555): "))
         budg_raw = input("Введите допустимый бюджет на человека (руб.): ")
         budg = float(budg_raw)
         cats_raw = input("Введите категории через запятую (например, агровыставка, фермерская ярмарка): ")
@@ -211,8 +222,8 @@ if __name__ == "__main__":
             room_id=room,
             user_id=user,
             address=addr,
-            lat=55.8340,
-            lon=37.5550,
+            lat=lat,
+            lon=lon,
             budget=budg,
             categories=cats,
         )
