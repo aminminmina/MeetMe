@@ -39,12 +39,27 @@ def create_room(organizer_name, store=None):
     
     return room_data
 
+def normalize_room_code(value):
+    """Принимает код или приглашение, созданное create_room (учебный URL)."""
+    if not isinstance(value, str):
+        raise ValueError("Комната не найдена.")
+    value = value.strip()
+    prefix = "https://meetme.app/room/"
+    if value.startswith(prefix):
+        value = value[len(prefix):]
+    code = value.upper()
+    if len(code) != 6 or any(char not in string.ascii_uppercase + string.digits for char in code):
+        raise ValueError("Комната не найдена.")
+    return code
+
+
 def join_room(room_code, name, store=None):
     """UC-02: добавить участника в активную комнату."""
     store = rooms_db if store is None else store
-    if not isinstance(room_code, str) or room_code.upper() not in store:
+    code = normalize_room_code(room_code)
+    if code not in store:
         raise ValueError("Комната не найдена.")
-    room = store[room_code.upper()]
+    room = store[code]
     if room["status"] != "active":
         raise ValueError("Комната завершена.")
     if not isinstance(name, str) or not name.strip():
