@@ -1,0 +1,14 @@
+.F.........................                                              [100%]
+=================================== FAILURES ===================================
+______________________________ test_tc_m01_match _______________________________
+
+    def test_tc_m01_match():
+        result = find_match(2, variants([True, True]))
+        assert result['status'] == 'match_found'
+>       assert result['selected']['id'] == 999
+E       assert 4 == 999
+
+tests/automated/test_matching.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED tests/automated/test_matching.py::test_tc_m01_match - assert 4 == 999
+1 failed, 26 passed in 0.03s
