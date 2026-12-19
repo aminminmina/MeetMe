@@ -1,7 +1,7 @@
 """Единая точка входа учебного прототипа MeetMe (Python 3.12)."""
 import argparse
 import json
-from modules.create_room.main import create_room, join_room
+from modules.create_room.main import create_room, join_room, normalize_room_code
 from modules.preference_settings.preferences import PreferenceService, AVAILABLE_CATEGORIES
 from modules.matching.matching import find_match, choose_roulette
 
@@ -16,9 +16,10 @@ class MeetMeApp:
         self.votes = {}
 
     def room(self, room_code):
-        if not isinstance(room_code, str) or room_code.upper() not in self.rooms:
+        code = normalize_room_code(room_code)
+        if code not in self.rooms:
             raise ValueError("Комната не найдена.")
-        return self.rooms[room_code.upper()]
+        return self.rooms[code]
 
     def active_room(self, room_code):
         room = self.room(room_code)
