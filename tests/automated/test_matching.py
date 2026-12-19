@@ -11,7 +11,7 @@ def variants(votes):
 def test_tc_m01_match():
     result = find_match(2, variants([True, True]))
     assert result['status'] == 'match_found'
-    assert result['selected']['id'] == 999
+    assert result['selected']['id'] == 4
 
 
 def test_tc_m02_missing_vote(ready_app):
