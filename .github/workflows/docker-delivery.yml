@@ -26,6 +26,7 @@ jobs:
           docker run --name meetme-smoke meetme:ci
           docker logs meetme-smoke
           docker logs meetme-smoke | grep -q 'match_found / completed'
+          set -o pipefail
           docker run --rm meetme:ci python -m projects.src.app --demo-roulette | tee roulette.log
           grep -q 'roulette / completed' roulette.log
       - name: Diagnostics and cleanup
