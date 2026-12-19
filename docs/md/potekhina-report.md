@@ -32,3 +32,6 @@
 
 ## ПЗ 8. Автотесты предпочтений
 `tests/automated/test_preferences.py`: TC-P01–07, минимум бюджета, недопустимые значения, категории, waiting, параметризованные границы широты и цены. Ветка feature/pz8-arina; собственные коммиты, PR, review и фактический прогон GitHub: подтвердить по факту. Предварительный полный локальный прогон 27 passed.
+
+## ПЗ 9. Тестовый образ
+Задача: Dockerfile.test, полный pytest-набор в контейнере и ненулевой exit code при отказе. Ветка feature/pz9-arina. `docker build -f Dockerfile.test -t meetme-tests:local .`, `docker run --rm meetme-tests:local`. Фактический результат, хеш и PR указываются после проверки.

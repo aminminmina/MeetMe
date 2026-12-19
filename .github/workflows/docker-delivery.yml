@@ -1,0 +1,68 @@
+name: Docker delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test in container
+        run: |
+          docker build -f Dockerfile.test -t meetme-tests:ci .
+          docker run --rm meetme-tests:ci
+      - name: Build runtime image
+        run: |
+          docker build -t meetme:ci --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" .
+      - name: Smoke runtime image
+        run: |
+          docker run --name meetme-smoke meetme:ci
+          docker logs meetme-smoke
+          docker logs meetme-smoke | grep -q 'match_found / completed'
+          docker run --rm meetme:ci python -m projects.src.app --demo-roulette | tee roulette.log
+          grep -q 'roulette / completed' roulette.log
+      - name: Diagnostics and cleanup
+        if: always()
+        run: |
+          docker logs meetme-smoke || true
+          docker rm -f meetme-smoke || true
+      - name: Save verified image
+        if: github.event_name == 'push'
+        run: docker save -o meetme-image.tar meetme:ci
+      - name: Upload verified image
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-image
+          path: meetme-image.tar
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify-image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-image
+      - name: Load verified image
+        run: docker load -i meetme-image.tar
+      - name: Publish to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag meetme:ci "$IMAGE"
+          docker push "$IMAGE"
+          docker logout ghcr.io

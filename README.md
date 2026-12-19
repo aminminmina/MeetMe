@@ -17,3 +17,7 @@
 ## Быстрый запуск
 
 Python 3.12: `python -m projects.src.app --demo`. Без внешних зависимостей. Для ручного режима — `python -m projects.src.app`. Прототип бизнес-логики CLI; полноценный веб-интерфейс остаётся целью проекта.
+
+## Тесты и Docker
+
+`python -m pip install -r requirements-dev.txt` и `python -m pytest -q`. [Ручная проверка и CI](tests/README.md). `docker build -t meetme:local .`, `docker run --rm meetme:local`. [Подробности Docker и GHCR](projects/docs/docker.md).
