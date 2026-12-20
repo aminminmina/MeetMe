@@ -133,7 +133,7 @@ class MeetMeApp:
             raise ValueError("Команда должна быть JSON-объектом.")
         data = dict(command)
         action = data.pop("action", None)
-        if action not in ("create", "join", "set_preferences", "recommend", "vote", "result", "roulette"):
+        if action not in ("create", "join", "room", "set_preferences", "recommend", "vote", "result", "roulette"):
             raise ValueError("Неизвестная команда.")
         try:
             return getattr(self, action)(**data)
@@ -145,7 +145,7 @@ def shell():
     app = MeetMeApp()
     current = None
     print(TITLE)
-    print("JSON-команды: create, join, set_preferences, recommend, vote, result, roulette. exit — выход.")
+    print("JSON-команды: create, join, room, set_preferences, recommend, vote, result, roulette. exit — выход.")
     print("Категории:", ", ".join(sorted(AVAILABLE_CATEGORIES)))
     while True:
         try:
