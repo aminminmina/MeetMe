@@ -1,0 +1,84 @@
+
+TC-P01: Подбор по минимальному бюджету
+Ожидание: ready; бюджет 500, каталог содержит id 4, цена 400.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "SHO0OO", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/SHO0OO", "participants": ["Организатор"]}
+2. {"action": "join", "name": "Участник", "room_code": "SHO0OO"}
+   Факт: {"room_code": "SHO0OO", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/SHO0OO", "participants": ["Организатор", "Участник"]}
+3. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 800, "categories": ["агропарк"], "room_code": "SHO0OO"}
+   Факт: {"status": "saved", "room_id": "SHO0OO", "user_id": "Организатор", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 800.0, "categories": ["агропарк"]}}
+4. {"action": "set_preferences", "user": "Участник", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 500, "categories": ["агропарк"], "room_code": "SHO0OO"}
+   Факт: {"status": "saved", "room_id": "SHO0OO", "user_id": "Участник", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 500.0, "categories": ["агропарк"]}}
+5. {"action": "recommend", "room_code": "SHO0OO"}
+   Факт: {"status": "ready", "room_id": "SHO0OO", "effective_budget": 500.0, "compromise_zone": {"lat": 55.834, "lon": 37.555, "radius_km": 10.0}, "recommendations": [{"id": 4, "name": "Агропарк «Полевая академия» и ботсад", "category": "агропарк", "avg_check": 400, "lat": 55.8355, "lon": 37.558, "distance_km": 0.25}]}
+Состав и состояние: {"room_code": "SHO0OO", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/SHO0OO", "participants": ["Организатор", "Участник"]}
+
+
+TC-P02: Нулевой бюджет
+Ожидание: Ошибка о положительном бюджете, профиль не сохраняется.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "97D92S", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/97D92S", "participants": ["Организатор"]}
+2. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 0, "categories": ["агропарк"], "room_code": "97D92S"}
+   Факт: ошибка: Укажите корректный бюджет (положительное число).
+Состав и состояние: {"room_code": "97D92S", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/97D92S", "participants": ["Организатор"]}
+
+
+TC-P03: Неизвестная категория
+Ожидание: Ошибка неизвестной категории.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "JUDVW4", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/JUDVW4", "participants": ["Организатор"]}
+2. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 500, "categories": ["космос"], "room_code": "JUDVW4"}
+   Факт: ошибка: Неизвестные категории агротуризма: космос
+Состав и состояние: {"room_code": "JUDVW4", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/JUDVW4", "participants": ["Организатор"]}
+
+
+TC-P04: Ожидание участника
+Ожидание: waiting; остался один участник.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "ZW193J", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/ZW193J", "participants": ["Организатор"]}
+2. {"action": "join", "name": "Участник", "room_code": "ZW193J"}
+   Факт: {"room_code": "ZW193J", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/ZW193J", "participants": ["Организатор", "Участник"]}
+3. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 500, "categories": ["агропарк"], "room_code": "ZW193J"}
+   Факт: {"status": "saved", "room_id": "ZW193J", "user_id": "Организатор", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 500.0, "categories": ["агропарк"]}}
+4. {"action": "recommend", "room_code": "ZW193J"}
+   Факт: {"status": "waiting", "message": "Ожидание участников: осталось заполнить 1 чел.", "filled_users": ["Организатор"]}
+Состав и состояние: {"room_code": "ZW193J", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/ZW193J", "participants": ["Организатор", "Участник"]}
+
+
+TC-P05: Широта 90.01
+Ожидание: Ошибка координат.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "UBXCQ4", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/UBXCQ4", "participants": ["Организатор"]}
+2. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 90.01, "lon": 37.555, "budget": 500, "categories": ["агропарк"], "room_code": "UBXCQ4"}
+   Факт: ошибка: Некорректные географические координаты точки старта.
+Состав и состояние: {"room_code": "UBXCQ4", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/UBXCQ4", "participants": ["Организатор"]}
+
+
+TC-P06: Бюджет на границе цены
+Ожидание: ready; id 4 включён при цене, равной бюджету 400.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "QCQ78L", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/QCQ78L", "participants": ["Организатор"]}
+2. {"action": "join", "name": "Участник", "room_code": "QCQ78L"}
+   Факт: {"room_code": "QCQ78L", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/QCQ78L", "participants": ["Организатор", "Участник"]}
+3. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 400, "categories": ["агропарк"], "room_code": "QCQ78L"}
+   Факт: {"status": "saved", "room_id": "QCQ78L", "user_id": "Организатор", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 400.0, "categories": ["агропарк"]}}
+4. {"action": "set_preferences", "user": "Участник", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 400, "categories": ["агропарк"], "room_code": "QCQ78L"}
+   Факт: {"status": "saved", "room_id": "QCQ78L", "user_id": "Участник", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 400.0, "categories": ["агропарк"]}}
+5. {"action": "recommend", "room_code": "QCQ78L"}
+   Факт: {"status": "ready", "room_id": "QCQ78L", "effective_budget": 400.0, "compromise_zone": {"lat": 55.834, "lon": 37.555, "radius_km": 10.0}, "recommendations": [{"id": 4, "name": "Агропарк «Полевая академия» и ботсад", "category": "агропарк", "avg_check": 400, "lat": 55.8355, "lon": 37.558, "distance_km": 0.25}]}
+Состав и состояние: {"room_code": "QCQ78L", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/QCQ78L", "participants": ["Организатор", "Участник"]}
+
+
+TC-P07: Бюджет ниже цены
+Ожидание: ready; каталог пуст.
+1. {"action": "create", "name": "Организатор"}
+   Факт: {"room_code": "13WNGE", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/13WNGE", "participants": ["Организатор"]}
+2. {"action": "join", "name": "Участник", "room_code": "13WNGE"}
+   Факт: {"room_code": "13WNGE", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/13WNGE", "participants": ["Организатор", "Участник"]}
+3. {"action": "set_preferences", "user": "Организатор", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 399, "categories": ["агропарк"], "room_code": "13WNGE"}
+   Факт: {"status": "saved", "room_id": "13WNGE", "user_id": "Организатор", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 399.0, "categories": ["агропарк"]}}
+4. {"action": "set_preferences", "user": "Участник", "address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 399, "categories": ["агропарк"], "room_code": "13WNGE"}
+   Факт: {"status": "saved", "room_id": "13WNGE", "user_id": "Участник", "saved_data": {"address": "Учебная точка", "lat": 55.834, "lon": 37.555, "budget": 399.0, "categories": ["агропарк"]}}
+5. {"action": "recommend", "room_code": "13WNGE"}
+   Факт: {"status": "ready", "room_id": "13WNGE", "effective_budget": 399.0, "compromise_zone": {"lat": 55.834, "lon": 37.555, "radius_km": 10.0}, "recommendations": []}
+Состав и состояние: {"room_code": "13WNGE", "organizer": "Организатор", "status": "active", "invite_link": "https://meetme.app/room/13WNGE", "participants": ["Организатор", "Участник"]}
