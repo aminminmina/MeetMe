@@ -67,8 +67,11 @@ class MeetMeApp:
         if code in self.catalogs:
             return self.catalogs[code]
         result = self.preferences.build_recommendations(code, len(room["participants"]))
-        if result["status"] == "ready" and result["recommendations"]:
-            self.catalogs[code] = result
+        if result["status"] == "ready":
+            if result["recommendations"]:
+                self.catalogs[code] = result
+            else:
+                result["message"] = "Подходящих агролокаций нет. Измените бюджет или категории и повторите подбор."
         return result
 
     def vote(self, room_code, user, variant_id, liked):
