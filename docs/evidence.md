@@ -1,147 +1,46 @@
 # Подтверждения выполнения практических работ №1–9
 
-Проект: MeetMe — приложение для совместного выбора досуга
-с учётом тематики АПК и агротуризма.
+Проект: MeetMe — приложение для совместного выбора досуга с учётом тематики АПК и агротуризма. Проверенная общая версия приложения: [9ce425cdc1a099e3592a59c412db34e1dd63f9e8](https://github.com/aminminmina/MeetMe/commit/9ce425cdc1a099e3592a59c412db34e1dd63f9e8), дата 20.12.2026.
 
 ## ПЗ 1–5
 
-- Уточнена концепция проекта с учётом требований
-  аграрного вуза. Основная механика MeetMe сохранена.
-- Скорректированы требования, варианты использования,
-  UML-диаграммы, общий и индивидуальные отчёты.
-- Исправления внесены Юлией в ветке feature/yulia-audit.
-- Pull Request: https://github.com/aminminmina/MeetMe/pull/1
-- Коммит: https://github.com/aminminmina/MeetMe/commit/6562b46
-- История первоначальной работы участников:
-  https://github.com/aminminmina/MeetMe/branches
+- Уточнена концепция проекта с учётом требований аграрного вуза. Основная механика MeetMe сохранена. Скорректированы требования, варианты использования, UML-диаграммы, общий и индивидуальные отчёты.
+- Исправления внесены Юлией в ветке feature/yulia-audit, PR [#1](https://github.com/aminminmina/MeetMe/pull/1), коммит [6562b46](https://github.com/aminminmina/MeetMe/commit/6562b46).
+- Исходные индивидуальные модули: Арина — [057774e](https://github.com/aminminmina/MeetMe/commit/057774e), Амина — [6a4385c](https://github.com/aminminmina/MeetMe/commit/6a4385c), Юлия — [bdf903b](https://github.com/aminminmina/MeetMe/commit/bdf903b). [История веток](https://github.com/aminminmina/MeetMe/branches).
+- Методические задания в [source-material](../source-material/README.md), размещение разрешено по подтверждению команды. Первоначальный протокол интервью и факты промежуточной сдачи не подтверждены репозиторием.
 
 ## ПЗ 6. Командная разработка и интеграция
 
-Основной объём подготовки и интеграции выполнен Юлией.
-Индивидуальные проверки Арины и Амины оформляются отдельно.
-
-- Интеграционная ветка: integration/pz6.
-- Каркас приложения: c39f948.
-- Обработчики комнат: e304448.
-- Предпочтения и оценки: 0d23faf.
-- Совпадения и рулетка: 9a4f5fa.
-- Разрешение конфликта TITLE:
-  https://github.com/aminminmina/MeetMe/commit/717c6c4
-- Интеграционный Pull Request:
-  https://github.com/aminminmina/MeetMe/pull/2
-- Проверочный запуск --demo: match_found / completed.
-- Проверочный запуск --demo-roulette: roulette / completed.
+Основной объём подготовки и интеграции выполнен Юлией. Интеграционная ветка integration/pz6, каркас [c39f948](https://github.com/aminminmina/MeetMe/commit/c39f948), комнаты [e304448](https://github.com/aminminmina/MeetMe/commit/e304448), предпочтения [0d23faf](https://github.com/aminminmina/MeetMe/commit/0d23faf), совпадения [9a4f5fa](https://github.com/aminminmina/MeetMe/commit/9a4f5fa), разрешение конфликта TITLE [717c6c4](https://github.com/aminminmina/MeetMe/commit/717c6c4), PR [#2](https://github.com/aminminmina/MeetMe/pull/2). Проверочные запуски --demo: match_found / completed; --demo-roulette: roulette / completed. Упрощённое распределение первоначальных интеграционных задач требует согласования с преподавателем.
 
 ## ПЗ 7. Ручное тестирование
 
-Подготовлен 21 тест-кейс:
+21 тест-кейс: Юлия TC-R01–07, Арина TC-P01–07, Амина TC-M01–06, командный TC-E01. Первоначальный BUG-01: ссылка-приглашение в TC-R06 не распознавалась. После исправления — 21 Passed (общий повторный прогон Юлии). [Фактический журнал](../tests/manual/results/yulia-final-check.txt); исходный контрольный журнал и баг-репорт — [tests/manual/results](../tests/manual/results/).
 
-- TC-R01–TC-R07 — создание и подключение к комнатам.
-- TC-P01–TC-P07 — предпочтения и подбор вариантов.
-- TC-M01–TC-M06 — совпадения и рулетка.
-- TC-E01 — сквозной сценарий.
-
-Юлией проведён общий прогон тестовых сценариев.
-Индивидуальный набор Юлии TC-R01–TC-R07 проверен.
-
-Выявлен дефект BUG-01 в сценарии TC-R06:
-подключение участника по ссылке-приглашению
-завершалось ошибкой.
-
-После исправления участник успешно подключается
-по ссылке, количество участников соответствует ожиданию.
-
-После исправления результаты общего прогона
-21 сценария соответствовали ожидаемым результатам.
-
-Подтверждения зафиксированы в GitHub Issues,
-Pull Requests и журнале PZ7_results.txt.
-
-Индивидуальные прогоны Арины и Амины
-будут зафиксированы отдельно.
+Арина: 7/7 Passed, [verification-arina.md](verification-arina.md), PR [#11](https://github.com/aminminmina/MeetMe/pull/11). Амина: 6/6 Passed, [verification-amina.md](verification-amina.md), PR [#10](https://github.com/aminminmina/MeetMe/pull/10); TC-M05 уточнён после реального повторного запуска, [535905d](https://github.com/aminminmina/MeetMe/commit/535905d).
 
 ## ПЗ 8. Автоматизированное тестирование и CI
 
-- Среда локальной проверки: Windows, Python 3.14.0.
-- Результат полного прогона pytest: 27 passed in 0.24s.
-- Настроены Feature tests, PR quality и Smoke main.
-- Pull Request:
-  https://github.com/aminminmina/MeetMe/pull/6
-- Проверка PR и smoke-тестирование main прошли успешно.
-- Коммит слияния: 872376f.
+Исходный полный локальный прогон Юлии (Windows, Python 3.14.0): 27 passed in 0.24s. Настроены Feature tests, PR quality, Smoke main. PR [#6](https://github.com/aminminmina/MeetMe/pull/6), коммит слияния [872376f](https://github.com/aminminmina/MeetMe/commit/872376f). Красный коммит в feature/ci-failure-demo — [3ffed59](https://github.com/aminminmina/MeetMe/commit/3ffed59), 1 failed, 25 passed, 1 deselected; восстановление [08b464d](https://github.com/aminminmina/MeetMe/commit/08b464d) успешно.
 
-В отдельной ветке feature/ci-failure-demo
-проведена демонстрация отказа CI.
-
-- Неуспешная проверка:
-  https://github.com/aminminmina/MeetMe/commit/3ffed59
-- Результат: 1 failed, 25 passed, 1 deselected.
-- Восстановление корректной проверки:
-  https://github.com/aminminmina/MeetMe/commit/08b464d
-- Повторная проверка завершилась успешно.
-
-Защита основной ветки и индивидуальные review:
-требуется подтверждение владельцем репозитория.
+- Амина: [fcbd868](https://github.com/aminminmina/MeetMe/commit/fcbd868), [f0c08ea](https://github.com/aminminmina/MeetMe/commit/f0c08ea), PR [#10](https://github.com/aminminmina/MeetMe/pull/10); три автотеста для пустого каталога; [review Арины](https://github.com/aminminmina/MeetMe/pull/10).
+- Арина: [c00e2de](https://github.com/aminminmina/MeetMe/commit/c00e2de), PR [#11](https://github.com/aminminmina/MeetMe/pull/11); три автотеста просмотра комнаты; [review Амины](https://github.com/aminminmina/MeetMe/pull/11).
+- В обоих PR три успешные проверки, публикация пропущена. Merge #10 — [70c07c0](https://github.com/aminminmina/MeetMe/commit/70c07c0); #11 — [9ce425c](https://github.com/aminminmina/MeetMe/commit/9ce425c).
+- Защита main: обязательное одобрение одного reviewer и проверки quality, verify-image включены по подтверждению команды; блокировка без review наблюдалась в PR #11. Снимок настроек можно приложить к защите.
+- Результаты CI: [Feature tests Амины](https://github.com/aminminmina/MeetMe/actions/runs/50653350771), [PR quality Амины](https://github.com/aminminmina/MeetMe/actions/runs/50653354196), [Feature tests Арины](https://github.com/aminminmina/MeetMe/actions/runs/50656002889), [PR quality Арины](https://github.com/aminminmina/MeetMe/actions/runs/50656183511), [Smoke main](https://github.com/aminminmina/MeetMe/actions/runs/50660531530).
+- Финальный локальный прогон: Юлия, 20.12.2026, main [9ce425cdc1a099e3592a59c412db34e1dd63f9e8](https://github.com/aminminmina/MeetMe/commit/9ce425cdc1a099e3592a59c412db34e1dd63f9e8), python -m pytest -q — 33 passed in 0.20s. Зафиксирован результат на компьютере Юлии (скриншот терминала сохранён у команды).
 
 ## ПЗ 9. Контейнеризация и CD
 
-- Среда: Windows, Docker Desktop.
-- Docker Engine 29.10.2.
-- Docker Compose 5.8.1.
-- Рабочий образ: meetme:local.
-- Тестовый образ: meetme-tests:local.
-- Код успешного завершения контейнера: 0.
-- Тестирование внутри Docker: 27 passed in 0.03s.
-
-Выполнена диагностика запуска с ошибочным
-параметром --unknown.
-
-- Получен лог ошибки.
-- Код завершения: 2.
-- Повторный корректный запуск: match_found / completed.
-
-Pull Request:
-https://github.com/aminminmina/MeetMe/pull/7
-
-Коммит слияния в main: c2891b6.
-
-Автоматическая публикация в GHCR успешно завершилась
-после повторного запуска задачи publish.
-На первой попытке реестр отклонил публикацию (denied).
-
-Опубликованный образ:
-ghcr.io/aminminmina/meetme
-
-Тег:
-sha-c2891b6b9a6a221f12e22fefe49277218fd3be31
-
-Digest:
-sha256:f9c9569194a8894436b095e5b4203cb341902fe8d8a4e1ecddbd6c92d6b48472
-
-Юлией выполнены скачивание образа по digest
-и проверочный запуск из GHCR.
-Результат: match_found / completed.
-
-Демонстрация отказа контейнерных проверок:
-https://github.com/aminminmina/MeetMe/pull/8
-
-- Ошибочный коммит: 3c6c8e3.
-- Все три автоматические проверки обнаружили ошибку.
-- Восстанавливающий коммит: f25860d.
-- Все три повторные проверки прошли успешно.
-- Демонстрационный PR закрыт без слияния в main.
-
-Журналы автоматических проверок:
-https://github.com/aminminmina/MeetMe/actions
-
-Проверка образа другим участником и настройка
-защиты основной ветки требуют отдельного подтверждения.
+- Среда Юлии: Windows, Docker Desktop, Engine 29.10.2, Compose 5.8.1. Рабочий образ meetme:local: match_found / completed, exit 0. Тестовый образ meetme-tests:local: 27 passed in 0.03s.
+- Контролируемый отказ с --unknown: лог ошибки, exit 2; повторный корректный запуск — match_found / completed.
+- PR [#7](https://github.com/aminminmina/MeetMe/pull/7), merge [c2891b6](https://github.com/aminminmina/MeetMe/commit/c2891b6). Первая публикация GHCR получила denied; повторный запуск publish завершился успешно.
+- Опубликованный и проверенный образ: ghcr.io/aminminmina/meetme; тег sha-c2891b6b9a6a221f12e22fefe49277218fd3be31; digest sha256:f9c9569194a8894436b095e5b4203cb341902fe8d8a4e1ecddbd6c92d6b48472.
+- Юлия и Амина на разных ПК скачали и запустили именно этот образ. Docker Амины 29.10.2. Результат обеих — match_found / completed. Проверяемый digest относится к c2891b6.
+- Демонстрация отказа: PR [#8](https://github.com/aminminmina/MeetMe/pull/8), ошибочный [3c6c8e3](https://github.com/aminminmina/MeetMe/commit/3c6c8e3), [неуспешный Docker delivery](https://github.com/aminminmina/MeetMe/actions/runs/50547458473); восстановление [f25860d](https://github.com/aminminmina/MeetMe/commit/f25860d), [успешный Docker delivery](https://github.com/aminminmina/MeetMe/actions/runs/50547658995). Демонстрационный PR закрыт без слияния.
+- Последний проверенный main: [Docker delivery после PR #11](https://github.com/aminminmina/MeetMe/actions/runs/50660531474) — успешно. Digest этой более поздней версии отдельно не фиксировался.
+- Обязательная verify-image включена по подтверждению команды. [Все Actions](https://github.com/aminminmina/MeetMe/actions).
 
 ## Фактическое распределение работы
 
-Основная подготовка исправлений, интеграция,
-тестирование и настройка CI/CD выполнены Юлией.
-
-Индивидуальные изменения, проверки и review
-других участников будут зафиксированы после
-их фактического выполнения.
+Юлия — основная подготовка исправлений, интеграция, исходные тесты, демонстрация CI/CD, общее оформление. Арина — исходный модуль комнат, заключительное изменение команды room, три автотеста, 7 перекрёстных ручных проверок, review Амины. Амина — исходный модуль предпочтений, заключительная подсказка при пустом каталоге, три автотеста, 6 перекрёстных ручных проверок, review Арины, pull/run GHCR. Подготовка материалов не выдаётся за самостоятельную реализацию всеми участницами.
