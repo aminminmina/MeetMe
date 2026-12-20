@@ -18,7 +18,7 @@
 | TC-M02 | Ошибка ожидания оценок; `active` | `p` | `ValueError: Ожидание оценок всех участников.`, `room_status = active` |
 | TC-M03 | `no_match`; `selected null`; `active` | `p` | `status: no_match`, `selected: None`, `room_status = active` |
 | TC-M04 | `no_match` -> `roulette`; `id 4`; `completed` | `p` | `no_match` -> `status: roulette`, `selected.id = 4`, `room_status = completed` |
-| TC-M05 | Отказ рулетки при завершённой/совпавшей комнате | `p` | `ValueError: Комната завершена.`, `room_status = completed` |
+| TC-M05 | Отказ рулетки при общем совпадении; active | p | Рулетка недоступна: есть общее совпадение. Статус комнаты: active. |
 | TC-M06 | `liked = "yes"` -> ошибка типа `bool`; `active` | `p` | `ValueError: Оценка должна быть true или false.`, `room_status = active` |
 
 ## Примечание
