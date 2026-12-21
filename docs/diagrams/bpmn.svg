@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="825" viewBox="0 0 1720 825"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#163950"/></marker></defs>
+<rect x="0" y="0" width="1720" height="825" fill="white" stroke="white" stroke-width="2" rx="0"/>
+<text x="36" y="49.84" font-family="Arial" font-size="26" fill="#163950" font-weight="700" text-anchor="start">BP-01   /   Совместный выбор агролокации     •     BPMN 2.0</text>
+<polyline points="35,78 1685,78" fill="none" stroke="#006655" stroke-width="2" />
+<rect x="25" y="110" width="1670" height="217" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="25" y="110" width="155" height="217" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="102" y="224.12" font-family="Arial" font-size="18" fill="#163950" font-weight="700" text-anchor="middle">Организатор</text>
+<rect x="25" y="327" width="1670" height="217" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="25" y="327" width="155" height="217" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="102" y="441.12" font-family="Arial" font-size="18" fill="#163950" font-weight="700" text-anchor="middle">Вся группа</text>
+<rect x="25" y="544" width="1670" height="217" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="25" y="544" width="155" height="217" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="102" y="658.12" font-family="Arial" font-size="18" fill="#163950" font-weight="700" text-anchor="middle">Сервер</text>
+<circle cx="235" cy="211" r="20" fill="white" stroke="#163950" stroke-width="2"/>
+<rect x="320" y="168" width="180" height="86" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="410.0" y="193.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B1   Создать</text>
+<text x="410.0" y="216.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">комнату и выдать</text>
+<text x="410.0" y="239.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">приглашение</text>
+<rect x="320" y="388" width="180" height="86" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="410.0" y="413.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B2   Собрать группу</text>
+<text x="410.0" y="436.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">и заполнить</text>
+<text x="410.0" y="459.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">анкеты</text>
+<rect x="320" y="597" width="180" height="86" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="410.0" y="634.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B3   Подобрать</text>
+<text x="410.0" y="657.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">места</text>
+<polygon points="612,640 645,607 678,640 645,673" fill="#fff0d6" stroke="#163950" stroke-width="2"/>
+<text x="645" y="650.54" font-family="Arial" font-size="31" fill="#163950" font-weight="700" text-anchor="middle">×</text>
+<text x="645" y="709.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">Есть места?</text>
+<rect x="555" y="388" width="180" height="86" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="645.0" y="425.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B4   Оценить</text>
+<text x="645.0" y="448.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">все места</text>
+<rect x="810" y="168" width="180" height="86" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="900.0" y="205.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B5   Запросить</text>
+<text x="900.0" y="228.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">итог</text>
+<rect x="810" y="597" width="180" height="86" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="900.0" y="634.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B6   Проверить</text>
+<text x="900.0" y="657.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">единогласие</text>
+<polygon points="1097,640 1130,607 1163,640 1130,673" fill="#fff0d6" stroke="#163950" stroke-width="2"/>
+<text x="1130" y="650.54" font-family="Arial" font-size="31" fill="#163950" font-weight="700" text-anchor="middle">×</text>
+<text x="1130" y="709.78" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">Есть совпадение?</text>
+<rect x="1040" y="168" width="180" height="86" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="1130.0" y="205.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B7   Запустить</text>
+<text x="1130.0" y="228.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">рулетку</text>
+<rect x="1290" y="552" width="180" height="86" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="1380.0" y="589.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B8   Выбрать</text>
+<text x="1380.0" y="612.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">лидера наугад</text>
+<rect x="1420" y="656" width="180" height="86" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="14"/>
+<text x="1510.0" y="693.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">B9   Сохранить</text>
+<text x="1510.0" y="716.28" font-family="Arial" font-size="17" fill="#163950" font-weight="700" text-anchor="middle">результат</text>
+<circle cx="1650" cy="699" r="20" fill="white" stroke="#163950" stroke-width="6"/>
+<polyline points="255,211 320,211" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="410,254 410,388" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="410,474 410,597" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="500,640 612,640" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="645,607 645,474" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="678,640 740,640 740,520 260,520 260,431 320,431" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="645,388 645,211 810,211" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="900,254 900,597" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="990,640 1097,640" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1130,607 1130,254" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1220,211 1380,211 1380,552" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1163,640 1260,640 1260,699 1420,699" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1380,638 1380,645 1510,645 1510,656" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1600,699 1627,699" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="665" y="581.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">Да</text>
+<text x="710" y="627.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">Нет</text>
+<text x="1160" y="570.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">Нет</text>
+<text x="1210" y="626.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">Да</text>
+</svg>
