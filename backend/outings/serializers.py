@@ -1,4 +1,5 @@
-from .models import Venue
+from . import services
+from .models import Room, Venue
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoError
@@ -28,3 +29,27 @@ class VenueSerializer(serializers.ModelSerializer):
     class Meta:
         model = Venue
         fields = ["id", "name", "category", "avg_check", "lat", "lon"]
+
+
+class RoomSerializer(serializers.ModelSerializer):
+    organizer = serializers.CharField(source="organizer.username", read_only=True)
+    members = serializers.SerializerMethodField()
+    invite_link = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Room
+        fields = ["code", "title", "organizer", "members", "invite_link", "status", "catalog", "result"]
+        read_only_fields = ["code", "catalog", "result"]
+
+    def get_members(self, obj):
+        return [member.user.username for member in obj.members.all()]
+
+    def get_invite_link(self, obj):
+        return f"https://meetme.app/room/{obj.code}"
+
+    def create(self, validated_data):
+        return services.create_room(self.context["request"].user, **validated_data)
+
+
+class InvitationSerializer(serializers.Serializer):
+    invitation = serializers.CharField(max_length=100)

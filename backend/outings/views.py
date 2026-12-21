@@ -1,3 +1,9 @@
+from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
+from rest_framework.response import Response
+
+from . import services
+from .serializers import RoomSerializer, InvitationSerializer
 from rest_framework import filters, viewsets
 from rest_framework.exceptions import ValidationError
 
@@ -37,3 +43,39 @@ class VenueViewSet(viewsets.ModelViewSet):
         ):
             raise ValidationError("Место используется в комнате.")
         instance.delete()
+
+
+class RoomViewSet(viewsets.ModelViewSet):
+    """Мои комнаты. Для входа отправьте приглашение в /api/rooms/join/."""
+
+    serializer_class = RoomSerializer
+    lookup_field = "code"
+
+    def get_queryset(self):
+        rooms = Room.objects.select_related("organizer").prefetch_related("members__user").order_by("id")
+        user = self.request.user
+        if not user.is_authenticated:
+            return rooms.none()
+        return rooms if user.is_superuser else rooms.filter(members__user=user)
+
+    def manager(self):
+        room = self.get_object()
+        user = self.request.user
+        if room.organizer_id != user.pk and not user.is_superuser:
+            raise PermissionDenied("Требуются права организатора или администратора.")
+        return room
+
+    def perform_update(self, serializer):
+        self.manager()
+        serializer.save()
+
+    def perform_destroy(self, instance):
+        self.manager()
+        instance.delete()
+
+    @action(detail=False, methods=["post"], serializer_class=InvitationSerializer)
+    def join(self, request):
+        form = self.get_serializer(data=request.data)
+        form.is_valid(raise_exception=True)
+        room = services.join_room(request.user, **form.validated_data)
+        return Response(RoomSerializer(room).data)
