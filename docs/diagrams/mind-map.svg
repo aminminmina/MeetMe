@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="740" viewBox="0 0 1300 740"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#163950"/></marker></defs>
+<rect x="0" y="0" width="1300" height="740" fill="white" stroke="white" stroke-width="2" rx="0"/>
+<text x="36" y="49.84" font-family="Arial" font-size="26" fill="#163950" font-weight="700" text-anchor="start">MM-01   /   MeetMe и совместный выбор агродосуга</text>
+<polyline points="35,78 1265,78" fill="none" stroke="#006655" stroke-width="2" />
+<polyline points="650,395 250,190" fill="none" stroke="#006655" stroke-width="3" />
+<rect x="45" y="110" width="410" height="160" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="10"/>
+<text x="250" y="149.48" font-family="Arial" font-size="22" fill="#163950" font-weight="700" text-anchor="middle">Роли</text>
+<text x="250" y="188.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Организатор собирает группу</text>
+<text x="250" y="213.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Участник оценивает места</text>
+<text x="250" y="238.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Администратор ведёт справочник</text>
+<polyline points="650,395 250,395" fill="none" stroke="#006655" stroke-width="3" />
+<rect x="45" y="315" width="410" height="160" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="10"/>
+<text x="250" y="354.48" font-family="Arial" font-size="22" fill="#163950" font-weight="700" text-anchor="middle">Функции</text>
+<text x="250" y="393.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Регистрация и приглашение</text>
+<text x="250" y="418.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Подбор по условиям группы</text>
+<text x="250" y="443.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Голосование и поиск совпадения</text>
+<polyline points="650,395 250,600" fill="none" stroke="#006655" stroke-width="3" />
+<rect x="45" y="520" width="410" height="160" fill="#fff0d6" stroke="#163950" stroke-width="2" rx="10"/>
+<text x="250" y="559.48" font-family="Arial" font-size="22" fill="#163950" font-weight="700" text-anchor="middle">Данные</text>
+<text x="250" y="598.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Комната и состав</text>
+<text x="250" y="623.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Личные предпочтения</text>
+<text x="250" y="648.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Агролокации и голоса</text>
+<polyline points="650,395 1050,190" fill="none" stroke="#006655" stroke-width="3" />
+<rect x="845" y="110" width="410" height="160" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="10"/>
+<text x="1050" y="149.48" font-family="Arial" font-size="22" fill="#163950" font-weight="700" text-anchor="middle">Процессы</text>
+<text x="1050" y="188.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Сбор условий поездки</text>
+<text x="1050" y="213.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Согласование вариантов</text>
+<text x="1050" y="238.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Фиксация общего решения</text>
+<polyline points="650,395 1050,395" fill="none" stroke="#006655" stroke-width="3" />
+<rect x="845" y="315" width="410" height="160" fill="#e8f1fa" stroke="#163950" stroke-width="2" rx="10"/>
+<text x="1050" y="354.48" font-family="Arial" font-size="22" fill="#163950" font-weight="700" text-anchor="middle">Источники</text>
+<text x="1050" y="393.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Учебный набор AGRO_VENUES</text>
+<text x="1050" y="418.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Правки администратора</text>
+<text x="1050" y="443.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Координаты от участников</text>
+<polyline points="650,395 1050,600" fill="none" stroke="#006655" stroke-width="3" />
+<rect x="845" y="520" width="410" height="160" fill="#fff0d6" stroke="#163950" stroke-width="2" rx="10"/>
+<text x="1050" y="559.48" font-family="Arial" font-size="22" fill="#163950" font-weight="700" text-anchor="middle">Ограничения</text>
+<text x="1050" y="598.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">От 2 до 6 человек</text>
+<text x="1050" y="623.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Радиус 10 км от центра</text>
+<text x="1050" y="648.46" font-family="Arial" font-size="19" fill="#163950" font-weight="400" text-anchor="middle">Средний чек приблизительный</text>
+<rect x="494" y="330" width="312" height="130" fill="#006655" stroke="#006655" stroke-width="2" rx="36"/>
+<text x="650" y="388.0" font-family="Arial" font-size="25" fill="white" font-weight="700" text-anchor="middle">Выбор места</text>
+<text x="650" y="419.0" font-family="Arial" font-size="25" fill="white" font-weight="700" text-anchor="middle">для группы</text>
+</svg>
