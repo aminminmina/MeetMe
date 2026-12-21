@@ -60,7 +60,7 @@ class PreferenceSerializer(serializers.Serializer):
     lat = serializers.FloatField()
     lon = serializers.FloatField()
     budget = serializers.FloatField()
-    categories = serializers.ListField(child=serializers.CharField(max_length=40))
+    categories = serializers.JSONField(help_text='Например, ["агропарк", "экоферма"]')
 
 
 class VoteSerializer(serializers.Serializer):

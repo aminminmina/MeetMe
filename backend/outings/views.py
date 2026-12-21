@@ -20,6 +20,9 @@ class RegisterView(generics.CreateAPIView):
     permission_classes = [permissions.AllowAny]
     serializer_class = RegistrationSerializer
 
+    def get(self, request):
+        return Response({"detail": "Укажите имя пользователя и пароль в форме POST."})
+
 
 class VenueAccess(permissions.BasePermission):
     def has_permission(self, request, view):
@@ -73,8 +76,10 @@ class RoomViewSet(viewsets.ModelViewSet):
         self.manager()
         instance.delete()
 
-    @action(detail=False, methods=["post"], serializer_class=InvitationSerializer)
+    @action(detail=False, methods=["get", "post"], serializer_class=InvitationSerializer)
     def join(self, request):
+        if request.method == "GET":
+            return Response({"detail": "Укажите код или ссылку в поле invitation."})
         form = self.get_serializer(data=request.data)
         form.is_valid(raise_exception=True)
         room = services.join_room(request.user, **form.validated_data)
@@ -101,10 +106,13 @@ class RoomViewSet(viewsets.ModelViewSet):
         services.preferences(room, member, form.validated_data)
         return Response(self.get_serializer(member.preference).data)
 
-    @action(detail=True, methods=["post"], serializer_class=EmptySerializer)
+    @action(detail=True, methods=["get", "post"], serializer_class=EmptySerializer)
     def recommend(self, request, code=None):
         """Сформировать каталог для группы."""
-        return Response(services.recommend(self.get_object()))
+        room = self.get_object()
+        if request.method == "GET":
+            return Response(room.catalog or {})
+        return Response(services.recommend(room))
 
     @action(detail=True, methods=["get", "post"], serializer_class=VoteSerializer)
     def vote(self, request, code=None):
@@ -117,12 +125,16 @@ class RoomViewSet(viewsets.ModelViewSet):
         form.is_valid(raise_exception=True)
         return Response(services.vote(room, member, **form.validated_data))
 
-    @action(detail=True, methods=["post"], serializer_class=EmptySerializer)
+    @action(detail=True, methods=["get", "post"], serializer_class=EmptySerializer)
     def result(self, request, code=None):
         """Проверить единогласие по всем оценкам."""
+        if request.method == "GET":
+            return Response(self.get_object().result or {})
         return Response(services.finish(self.manager()))
 
-    @action(detail=True, methods=["post"], serializer_class=EmptySerializer)
+    @action(detail=True, methods=["get", "post"], serializer_class=EmptySerializer)
     def roulette(self, request, code=None):
         """Выбрать одно из мест с максимальной поддержкой."""
+        if request.method == "GET":
+            return Response(self.get_object().result or {})
         return Response(services.finish(self.manager(), roulette=True))
