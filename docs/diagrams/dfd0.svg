@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="530" viewBox="0 0 1400 530"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#163950"/></marker></defs>
+<rect x="0" y="0" width="1400" height="530" fill="white" stroke="white" stroke-width="2" rx="0"/>
+<text x="36" y="49.84" font-family="Arial" font-size="26" fill="#163950" font-weight="700" text-anchor="start">DFD-0   /   Обмен данными с MeetMe</text>
+<polyline points="35,78 1365,78" fill="none" stroke="#006655" stroke-width="2" />
+<rect x="40" y="130" width="220" height="130" fill="#fff0d6" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="150.0" y="201.12" font-family="Arial" font-size="18" fill="#163950" font-weight="700" text-anchor="middle">Группа</text>
+<rect x="40" y="335" width="220" height="130" fill="#fff0d6" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="150.0" y="406.12" font-family="Arial" font-size="18" fill="#163950" font-weight="700" text-anchor="middle">Администратор</text>
+<rect x="960" y="130" width="390" height="335" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="75"/>
+<text x="1155.0" y="290.66" font-family="Arial" font-size="24" fill="#163950" font-weight="700" text-anchor="middle">0   Согласование места</text>
+<text x="1155.0" y="320.66" font-family="Arial" font-size="24" fill="#163950" font-weight="700" text-anchor="middle">агродосуга в MeetMe</text>
+<polyline points="260,168 960,168" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="610.0" y="154.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="middle">F01 Заявка и код · F03 Условия · F05 Оценки и запрос итога</text>
+<polyline points="960,222 260,222" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="610.0" y="209.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="middle">F02 Состав и приглашение · F04 Подборка · F06 Голоса автора и итог</text>
+<polyline points="260,373 960,373" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="610.0" y="359.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="middle">F07 Данные агролокации</text>
+<polyline points="960,427 260,427" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="610.0" y="414.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="middle">F08 Записи справочника</text>
+</svg>
