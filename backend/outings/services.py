@@ -76,3 +76,19 @@ def recommend(room):
         room.catalog = result
         room.save(update_fields=["catalog"])
     return result
+
+
+def vote(room, member, variant_id, liked):
+    app = restore(room)
+    response = run(app.vote, room.code, member.user.username, variant_id, liked)
+    Vote.objects.update_or_create(member=member, venue_id=variant_id, defaults={"liked": liked})
+    return response
+
+
+def finish(room, *, roulette=False):
+    app = restore(room)
+    outcome = run(app.roulette if roulette else app.result, room.code)
+    if outcome["room_status"] == "completed":
+        room.result = outcome
+        room.save(update_fields=["result"])
+    return outcome

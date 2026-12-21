@@ -49,3 +49,38 @@ class SelectionTests(APITestCase):
         self.assertEqual(self.client.get(self.url + "preferences/").data["address"], "Станция")
         self.assertEqual(self.client.delete(self.url + "preferences/").status_code, 204)
         self.assertEqual(self.send(0, "recommend")["status"], "waiting")
+
+    def test_unanimous_result(self):
+        self.prepare()
+        yes = {"variant_id": self.venue.pk, "liked": True}
+        self.send(0, "vote", dict(yes, liked="false"), 400)
+        self.send(0, "vote", dict(yes, variant_id=999), 400)
+        self.send(0, "vote", yes)
+        self.send(0, "preferences", self.data, 400)
+        self.send(0, "result", expected=400)
+        self.send(1, "vote", dict(yes, liked=False))
+        self.send(1, "vote", yes)
+        self.send(1, "result", expected=403)
+        self.send(0, "roulette", expected=400)
+        outcome = self.send(0, "result")
+        self.assertEqual(outcome["status"], "match_found")
+        self.assertEqual(self.client.get(self.url).data["result"], outcome)
+        self.send(1, "vote", yes, 400)
+        self.send(0, "roulette", expected=400)
+
+    def test_roulette_and_catalog_snapshot(self):
+        second = Venue.objects.create(name="Поле", lat=54, lon=37, category="агропарк", avg_check=200)
+        self.prepare()
+        admin = User.objects.create_user("admin", is_superuser=True, is_staff=True)
+        self.client.force_authenticate(admin)
+        self.assertEqual(self.client.delete(f"/api/venues/{second.pk}/").status_code, 400)
+        second.name = "Другое название"
+        second.save()
+        for i in range(2):
+            self.send(i, "vote", {"variant_id": self.venue.pk, "liked": False})
+            self.send(i, "vote", {"variant_id": second.pk, "liked": i == 0})
+        self.assertEqual(self.send(0, "result")["status"], "no_match")
+        self.assertEqual(self.client.get(self.url).data["status"], "active")
+        self.send(1, "roulette", expected=403)
+        self.assertEqual(self.send(0, "roulette")["selected"]["name"], "Поле")
+        self.assertEqual(self.client.get(self.url).data["status"], "completed")

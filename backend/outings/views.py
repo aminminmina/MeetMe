@@ -3,7 +3,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
 from . import services
-from .serializers import RoomSerializer, InvitationSerializer, PreferenceSerializer
+from .serializers import (EmptySerializer, InvitationSerializer, PreferenceSerializer, RoomSerializer, VoteSerializer)
 from rest_framework import filters, viewsets
 from rest_framework.exceptions import ValidationError
 
@@ -101,7 +101,28 @@ class RoomViewSet(viewsets.ModelViewSet):
         services.preferences(room, member, form.validated_data)
         return Response(self.get_serializer(member.preference).data)
 
-    @action(detail=True, methods=["post"])
+    @action(detail=True, methods=["post"], serializer_class=EmptySerializer)
     def recommend(self, request, code=None):
         """Сформировать каталог для группы."""
         return Response(services.recommend(self.get_object()))
+
+    @action(detail=True, methods=["get", "post"], serializer_class=VoteSerializer)
+    def vote(self, request, code=None):
+        """Мои оценки. Повторный голос заменяет предыдущую оценку."""
+        room = self.get_object()
+        member = self.membership(room)
+        if request.method == "GET":
+            return Response([{"variant_id": v.venue_id, "liked": v.liked} for v in member.votes.all()])
+        form = self.get_serializer(data=request.data)
+        form.is_valid(raise_exception=True)
+        return Response(services.vote(room, member, **form.validated_data))
+
+    @action(detail=True, methods=["post"], serializer_class=EmptySerializer)
+    def result(self, request, code=None):
+        """Проверить единогласие по всем оценкам."""
+        return Response(services.finish(self.manager()))
+
+    @action(detail=True, methods=["post"], serializer_class=EmptySerializer)
+    def roulette(self, request, code=None):
+        """Выбрать одно из мест с максимальной поддержкой."""
+        return Response(services.finish(self.manager(), roulette=True))

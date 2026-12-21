@@ -61,3 +61,18 @@ class PreferenceSerializer(serializers.Serializer):
     lon = serializers.FloatField()
     budget = serializers.FloatField()
     categories = serializers.ListField(child=serializers.CharField(max_length=40))
+
+
+class VoteSerializer(serializers.Serializer):
+    variant_id = serializers.IntegerField(min_value=1)
+    liked = serializers.BooleanField()
+
+    def to_internal_value(self, data):
+        if isinstance(data, dict) and not hasattr(data, "getlist"):
+            if type(data.get("liked")) is not bool or type(data.get("variant_id")) is not int:
+                raise serializers.ValidationError({"detail": "Нужны целое variant_id и логическое liked."})
+        return super().to_internal_value(data)
+
+
+class EmptySerializer(serializers.Serializer):
+    pass
