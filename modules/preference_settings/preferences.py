@@ -62,7 +62,8 @@ class PreferenceValidationError(ValueError):
 class PreferenceService:
     """Сервис настройки предпочтений, расчёта компромиссной зоны и подбора агролокаций (UC-03)."""
 
-    def __init__(self) -> None:
+    def __init__(self, venues=None) -> None:
+        self.venues = AGRO_VENUES if venues is None else venues
         # Хранилище предпочтений в памяти: {room_id: {user_id: {...}}}
         self.rooms_preferences: dict[str, dict[str, dict]] = {}
 
@@ -169,7 +170,7 @@ class PreferenceService:
 
         # FR 5.1.7: Фильтрация агролокаций по бюджету, категории и радиусу от центра
         matched_venues = []
-        for venue in AGRO_VENUES:
+        for venue in self.venues:
             d_lat = (venue["lat"] - center_lat) * 111.0
             d_lon = (venue["lon"] - center_lon) * 111.0 * math.cos(math.radians(center_lat))
             distance_km = math.hypot(d_lat, d_lon)

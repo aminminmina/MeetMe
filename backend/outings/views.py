@@ -3,7 +3,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
 from . import services
-from .serializers import RoomSerializer, InvitationSerializer
+from .serializers import RoomSerializer, InvitationSerializer, PreferenceSerializer
 from rest_framework import filters, viewsets
 from rest_framework.exceptions import ValidationError
 
@@ -79,3 +79,29 @@ class RoomViewSet(viewsets.ModelViewSet):
         form.is_valid(raise_exception=True)
         room = services.join_room(request.user, **form.validated_data)
         return Response(RoomSerializer(room).data)
+
+    def membership(self, room):
+        member = room.members.filter(user=self.request.user).first()
+        if not member:
+            raise PermissionDenied("Нужно вступить в комнату.")
+        return member
+
+    @action(detail=True, methods=["get", "post", "put", "delete"], serializer_class=PreferenceSerializer)
+    def preferences(self, request, code=None):
+        """Собственные настройки. Для записи передайте все поля."""
+        room = self.get_object()
+        member = self.membership(room)
+        if request.method == "GET":
+            return Response(self.get_serializer(member.preference).data if hasattr(member, "preference") else {})
+        if request.method == "DELETE":
+            services.preferences(room, member, None)
+            return Response(status=204)
+        form = self.get_serializer(data=request.data)
+        form.is_valid(raise_exception=True)
+        services.preferences(room, member, form.validated_data)
+        return Response(self.get_serializer(member.preference).data)
+
+    @action(detail=True, methods=["post"])
+    def recommend(self, request, code=None):
+        """Сформировать каталог для группы."""
+        return Response(services.recommend(self.get_object()))

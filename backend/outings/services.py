@@ -4,7 +4,7 @@ from rest_framework.exceptions import ValidationError
 from modules.create_room.main import normalize_room_code
 from projects.src.app import MeetMeApp
 
-from .models import Member, Room
+from .models import Member, Preference, Room, Venue, Vote
 
 
 def run(operation, *args, **kwargs):
@@ -33,6 +33,13 @@ def restore(room):
     }
     if room.catalog:
         app.catalogs[room.code] = room.catalog
+    for pref in Preference.objects.filter(member__room=room).select_related("member__user"):
+        run(app.preferences.validate_and_save, room.code, pref.member.user.username,
+            pref.address, pref.lat, pref.lon, pref.budget, pref.categories)
+    for vote in Vote.objects.filter(member__room=room).select_related("member__user"):
+        app.votes.setdefault(room.code, {}).setdefault(vote.venue_id, {})[
+            vote.member.user.username
+        ] = vote.liked
     return app
 
 
@@ -45,3 +52,27 @@ def join_room(user, invitation):
     run(restore(room).join, code, user.username)
     Member.objects.create(room=room, user=user)
     return room
+
+
+def preferences(room, member, data):
+    app = restore(room)
+    if data is None:
+        run(app.active_room, room.code)
+        if app.votes:
+            raise ValidationError("Оценивание уже началось.")
+        Preference.objects.filter(member=member).delete()
+    else:
+        saved = run(app.set_preferences, room.code, member.user.username, **data)
+        Preference.objects.update_or_create(member=member, defaults=saved["saved_data"])
+    room.catalog = None
+    room.save(update_fields=["catalog"])
+
+
+def recommend(room):
+    app = restore(room)
+    app.preferences.venues = Venue.objects.order_by("id").values()
+    result = run(app.recommend, room.code)
+    if not room.catalog and result.get("recommendations"):
+        room.catalog = result
+        room.save(update_fields=["catalog"])
+    return result

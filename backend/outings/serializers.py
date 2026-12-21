@@ -53,3 +53,11 @@ class RoomSerializer(serializers.ModelSerializer):
 
 class InvitationSerializer(serializers.Serializer):
     invitation = serializers.CharField(max_length=100)
+
+
+class PreferenceSerializer(serializers.Serializer):
+    address = serializers.CharField(max_length=250)
+    lat = serializers.FloatField()
+    lon = serializers.FloatField()
+    budget = serializers.FloatField()
+    categories = serializers.ListField(child=serializers.CharField(max_length=40))
