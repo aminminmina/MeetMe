@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="590" viewBox="0 0 1440 590"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#163950"/></marker></defs>
+<rect x="0" y="0" width="1440" height="590" fill="white" stroke="white" stroke-width="2" rx="0"/>
+<text x="36" y="49.84" font-family="Arial" font-size="26" fill="#163950" font-weight="700" text-anchor="start">A2   /   Подбор агролокаций</text>
+<polyline points="35,78 1405,78" fill="none" stroke="#006655" stroke-width="2" />
+<rect x="160.0" y="245" width="250" height="116" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="285.0" y="296.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">A21   Проверить</text>
+<text x="285.0" y="322.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">анкеты</text>
+<text x="285.0" y="136.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">Все анкеты</text>
+<text x="285.0" y="160.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">допустимые значения</text>
+<polyline points="285.0,180 285.0,245" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="285.0" y="472.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">SQLite • validate_and_save</text>
+<polyline points="285.0,430 285.0,361" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="32,326 160.0,326" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="96.0" y="272.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">Состав</text>
+<text x="96.0" y="294.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">и условия</text>
+<rect x="595.0" y="245" width="250" height="116" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="720.0" y="296.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">A22   Рассчитать</text>
+<text x="720.0" y="322.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">условия группы</text>
+<text x="720.0" y="136.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">Минимум бюджета</text>
+<text x="720.0" y="160.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">объединение категорий</text>
+<polyline points="720.0,180 720.0,245" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="720.0" y="472.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">PreferenceService</text>
+<polyline points="720.0,430 720.0,361" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="410.0,303 595.0,303" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="503.0" y="262.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">Анкеты</text>
+<text x="503.0" y="284.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">или ожидание</text>
+<rect x="1030.0" y="245" width="250" height="116" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="1155.0" y="296.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">A23   Отобрать</text>
+<text x="1155.0" y="322.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">и упорядочить</text>
+<text x="1155.0" y="136.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">Радиус 10 км</text>
+<text x="1155.0" y="160.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">сначала ближайшие</text>
+<polyline points="1155.0,180 1155.0,245" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1155.0" y="460.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">Администратор • SQLite</text>
+<text x="1155.0" y="484.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">build_recommendations</text>
+<polyline points="1155.0,430 1155.0,361" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="845.0,303 1030.0,303" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="938.0" y="262.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">Центр и фильтры</text>
+<text x="938.0" y="284.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">или ожидание</text>
+<polyline points="32,424 1010.0,424 1010.0,340 1030.0,340" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="417.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="start">Справочник</text>
+<polyline points="1280.0,303 1410,303" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1345.0" y="261.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">Каталог</text>
+<text x="1345.0" y="283.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">или состояние</text>
+<text x="720" y="555.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="middle">Слева — входы     /     Сверху — правила     /     Справа — результаты     /     Снизу — исполнители и средства</text>
+</svg>

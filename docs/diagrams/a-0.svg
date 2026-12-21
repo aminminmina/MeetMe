@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="590" viewBox="0 0 1440 590"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#163950"/></marker></defs>
+<rect x="0" y="0" width="1440" height="590" fill="white" stroke="white" stroke-width="2" rx="0"/>
+<text x="36" y="49.84" font-family="Arial" font-size="26" fill="#163950" font-weight="700" text-anchor="start">A-0   /   Назначение MeetMe</text>
+<polyline points="35,78 1405,78" fill="none" stroke="#006655" stroke-width="2" />
+<rect x="595.0" y="245" width="250" height="116" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="720.0" y="296.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">A0   Согласовать</text>
+<text x="720.0" y="322.8" font-family="Arial" font-size="20" fill="#163950" font-weight="700" text-anchor="middle">место поездки</text>
+<text x="720.0" y="136.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">Права доступа • 2–6 человек • радиус 10 км</text>
+<text x="720.0" y="160.12" font-family="Arial" font-size="18" fill="#006655" font-weight="700" text-anchor="middle">минимальный бюджет • полнота оценок • единогласие или рулетка</text>
+<polyline points="720.0,180 720.0,245" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="720.0" y="460.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">Группа и администратор • Django REST Framework</text>
+<text x="720.0" y="484.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">MeetMeApp • SQLite</text>
+<polyline points="720.0,430 720.0,361" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="32,326 595.0,326" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="313.5" y="272.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">Заявка и приглашения, условия,</text>
+<text x="313.5" y="294.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">справочник и голоса</text>
+<polyline points="845.0,303 1410,303" fill="none" stroke="#163950" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1127.5" y="261.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">Выбранное место или сообщение об ожидании,</text>
+<text x="1127.5" y="283.44" font-family="Arial" font-size="16" fill="#163950" font-weight="400" text-anchor="middle">пустом каталоге либо отсутствии согласия</text>
+<text x="720" y="555.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="middle">Слева — входы     /     Сверху — правила     /     Справа — результаты     /     Снизу — исполнители и средства</text>
+</svg>
