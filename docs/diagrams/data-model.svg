@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="850" viewBox="0 0 1480 850"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#163950"/></marker></defs>
+<rect x="0" y="0" width="1480" height="850" fill="white" stroke="white" stroke-width="2" rx="0"/>
+<text x="36" y="49.84" font-family="Arial" font-size="26" fill="#163950" font-weight="700" text-anchor="start">ER-01   /   Логическая модель данных MeetMe</text>
+<polyline points="35,78 1445,78" fill="none" stroke="#006655" stroke-width="2" />
+<rect x="40" y="140" width="276" height="130" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="40" y="140" width="276" height="48" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="178" y="170.46" font-family="Arial" font-size="19" fill="#163950" font-weight="700" text-anchor="middle">User · Пользователь</text>
+<text x="56" y="220.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">PK   id</text>
+<text x="56" y="252.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">UQ   username</text>
+<rect x="40" y="485" width="276" height="258" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="40" y="485" width="276" height="48" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="178" y="515.46" font-family="Arial" font-size="19" fill="#163950" font-weight="700" text-anchor="middle">Room · Комната</text>
+<text x="56" y="565.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">PK   id</text>
+<text x="56" y="597.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">FK   organizer_id</text>
+<text x="56" y="629.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">UQ   code</text>
+<text x="56" y="661.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">title</text>
+<text x="56" y="693.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">catalog ?</text>
+<text x="56" y="725.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">result ?</text>
+<rect x="440" y="240" width="276" height="194" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="440" y="240" width="276" height="48" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="578" y="270.46" font-family="Arial" font-size="19" fill="#163950" font-weight="700" text-anchor="middle">Member · Участник</text>
+<text x="456" y="320.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">PK   id</text>
+<text x="456" y="352.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">FK   room_id</text>
+<text x="456" y="384.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">FK   user_id</text>
+<text x="456" y="416.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">UQ   (room_id, user_id)</text>
+<rect x="850" y="115" width="276" height="258" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="850" y="115" width="276" height="48" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="988" y="145.46" font-family="Arial" font-size="19" fill="#163950" font-weight="700" text-anchor="middle">Preference · Анкета</text>
+<text x="866" y="195.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">PK   id</text>
+<text x="866" y="227.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">FK   member_id   UQ</text>
+<text x="866" y="259.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">address</text>
+<text x="866" y="291.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">lat, lon</text>
+<text x="866" y="323.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">budget</text>
+<text x="866" y="355.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">categories</text>
+<rect x="766" y="508" width="276" height="226" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="766" y="508" width="276" height="48" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="904" y="538.46" font-family="Arial" font-size="19" fill="#163950" font-weight="700" text-anchor="middle">Vote · Голос</text>
+<text x="782" y="588.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">PK   id</text>
+<text x="782" y="620.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">FK   member_id</text>
+<text x="782" y="652.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">FK   venue_id</text>
+<text x="782" y="684.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">liked</text>
+<text x="782" y="716.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">UQ   (member_id, venue_id)</text>
+<rect x="1160" y="508" width="276" height="226" fill="white" stroke="#163950" stroke-width="2" rx="0"/>
+<rect x="1160" y="508" width="276" height="48" fill="#e0f3eb" stroke="#163950" stroke-width="2" rx="0"/>
+<text x="1298" y="538.46" font-family="Arial" font-size="19" fill="#163950" font-weight="700" text-anchor="middle">Venue · Место</text>
+<text x="1176" y="588.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">PK   id</text>
+<text x="1176" y="620.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">UQ   name</text>
+<text x="1176" y="652.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">category</text>
+<text x="1176" y="684.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">lat, lon</text>
+<text x="1176" y="716.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">avg_check</text>
+<polyline points="170,270 170,485" fill="none" stroke="#163950" stroke-width="2" />
+<text x="182" y="295.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="start">1</text>
+<text x="182" y="470.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="start">0..N</text>
+<text x="184" y="375.78" font-family="Arial" font-size="17" fill="#163950" font-weight="400" text-anchor="start">организует</text>
+<polyline points="316,253 440,253" fill="none" stroke="#163950" stroke-width="2" />
+<text x="326" y="242.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="start">1</text>
+<text x="430" y="242.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="end">0..N</text>
+<polyline points="716,321 850,321" fill="none" stroke="#163950" stroke-width="2" />
+<text x="726" y="310.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="start">1</text>
+<text x="840" y="310.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="end">0..1</text>
+<polyline points="316,600 520,600 520,434" fill="none" stroke="#163950" stroke-width="2" />
+<text x="332" y="587.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">1</text>
+<text x="556" y="465.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">1..6</text>
+<polyline points="648,434 648,643 766,643" fill="none" stroke="#163950" stroke-width="2" />
+<text x="668" y="461.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">1</text>
+<text x="727" y="632.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">0..N</text>
+<polyline points="1042,612 1160,612" fill="none" stroke="#163950" stroke-width="2" />
+<text x="1052" y="601.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="start">0..N</text>
+<text x="1150" y="601.44" font-family="Arial" font-size="16" fill="#163950" font-weight="700" text-anchor="end">1</text>
+<text x="740" y="806.12" font-family="Arial" font-size="18" fill="#163950" font-weight="400" text-anchor="middle">PK — первичный ключ      /      FK — внешний ключ      /      UQ — уникальность      /      ? — допускается NULL</text>
+</svg>
